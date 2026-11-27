@@ -34,6 +34,8 @@ def main():
                    help="semi-synthetic test: new noise on the original record every batch (uses it as clean)")
     p.add_argument("--fptnn_only", action="store_true", help="skip the baselines (already in e3_field3d.json)")
     p.add_argument("--tag", default="e3")
+    p.add_argument("--val_frac", type=float, default=0.0,
+                   help="hold out this fraction of slices; keep the checkpoint with the lowest held-out SURE")
     a = p.parse_args()
 
     from fptnn.baselines.patchunet import patchunet_denoise
@@ -50,7 +52,7 @@ def main():
                   depth=a.depth, width=a.width, steps=a.steps, batch=a.batch,
                   sigma_mode=a.sigma_mode, threads=a.threads, log_every=max(a.steps // 10, 1),
                   div_probes=a.div_probes, div_central=not a.div_forward, eps_rel=a.eps_rel,
-                  fresh_noise=fresh, eval_every=500 if X is not None else 0)
+                  fresh_noise=fresh, eval_every=500 if X is not None else 0, val_frac=a.val_frac)
         return m.fit_denoise(Y, X=X, sigma_true=sig)
 
     # ---------------- (i) semi-synthetic

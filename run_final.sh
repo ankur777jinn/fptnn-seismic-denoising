@@ -10,7 +10,8 @@ export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTORCH_CUDA_ALLOC_CONF=expandable_se
 # 4-D runs that printed a result but could not save it -> move the logs so run_sweep.sh redoes them
 for s in -5 -2.5 5 7.5 10; do
   f=$L/sweep_hyper4d_s${s}_scr_fresh_eps1e-1.log
-  [[ -f results/sweep_s${s}_scr_fresh_eps1e-1_ablation_hyper4d.json ]] || { [[ -f $f ]] && mv $f $L/old_quota/; }
+  j=results/sweep_s${s}_scr_fresh_eps1e-1_ablation_hyper4d.json
+  [[ -s $j ]] || { rm -f $j; [[ -f $f ]] && mv $f $L/old_quota/; }   # -s: an empty file means the save failed
 done
 NET="--depth 17 --width 64 --steps ${STEPS:-10000} --batch 128 --div_probes 4 --eps_rel 0.1 --fptnn_only"
 (cd experiments && python run_field.py $NET --tag fld_eps   > ../$L/field_eps.log 2>&1) & p1=$!
