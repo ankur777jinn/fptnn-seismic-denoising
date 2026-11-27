@@ -44,6 +44,23 @@ def conv_model(v, f0=0.06):
     return out
 
 
+def infer_grid(tr, dt_ms=None):
+    """Trace headers without geometry: find the (n_inline, n_xline) grid whose neighbouring
+    traces are most alike (smoothness of one depth slice, relative to a random shuffle)."""
+    n, nt = tr.shape
+    v = np.asarray(tr[:, nt // 3], dtype=np.float64)
+    shuffled = np.abs(np.diff(np.random.default_rng(0).permutation(v))).mean() + 1e-12
+    best = None
+    for a in range(2, int(np.sqrt(n)) * 4 + 1):
+        if n % a or n // a < 2:
+            continue
+        g = v.reshape(a, n // a)
+        score = (np.abs(np.diff(g, axis=1)).mean() + np.abs(np.diff(g, axis=0)).mean()) / (2 * shuffled)
+        if best is None or score < best[0]:
+            best = (score, a, n // a)
+    return best
+
+
 def segy_cube(path, il_byte=189, xl_byte=193):
     """Read a post-stack SEG-Y into (t, inline, xline) using the trace headers (robust to
     irregular geometry: missing traces are zero)."""
@@ -55,6 +72,13 @@ def segy_cube(path, il_byte=189, xl_byte=193):
             il, xl = f.attributes(181)[:], f.attributes(185)[:]
         tr = f.trace.raw[:]
         dt = segyio.tools.dt(f) / 1000.0
+    if len(np.unique(il)) < 2 and len(np.unique(xl)) < 2:      # headers carry no geometry
+        score, na, nx = infer_grid(tr)
+        if score > 0.5:
+            raise ValueError(f"{path}: no usable grid in trace order (score {score:.2f})")
+        cube = np.ascontiguousarray(tr.reshape(na, nx, tr.shape[1]).transpose(2, 0, 1), dtype=np.float32)
+        return cube, {"dt_ms": dt, "n_inline": na, "n_xline": nx, "grid": "inferred from trace order",
+                      "grid_score": round(float(score), 3)}
     ui, ux = np.unique(il), np.unique(xl)
     cube = np.zeros((tr.shape[1], len(ui), len(ux)), dtype=np.float32)
     cube[:, np.searchsorted(ui, il), np.searchsorted(ux, xl)] = tr.T
