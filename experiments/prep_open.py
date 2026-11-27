@@ -150,9 +150,18 @@ def prep_poland2d():
 
 
 def prep_marine3d():
-    c, info = segy_cube(os.path.join(ROOT, "marine3d.sgy"))
-    c, m = crop(c, (256, 64, 64))
-    save("marine3d", c, {"source": "3-D marine post-stack volume (see SOURCES.md)", **info, **m})
+    """Netherlands F3 (North Sea) post-stack volume from the facies benchmark (Zenodo 3755060,
+    MIT): data.zip -> data/train/train_seismic.npy, (inline, xline, time) = 401 x 701 x 255."""
+    import glob
+    hits = glob.glob(os.path.join(ROOT, "**", "train_seismic.npy"), recursive=True)
+    if not hits:
+        raise FileNotFoundError("train_seismic.npy (unzip f3_data.zip in data/raw/open)")
+    v = np.load(hits[0], mmap_mode="r")
+    ax = v.shape.index(255) if 255 in v.shape else int(np.argmin(v.shape))
+    c = np.moveaxis(np.asarray(v, dtype=np.float32), ax, 0)
+    c, m = crop(c, (255, 64, 64))
+    save("marine3d", c, {"source": "Netherlands F3, facies benchmark (Zenodo 3755060, MIT) train_seismic.npy",
+                         "time_axis_in_file": ax, "file_shape": list(v.shape), **m})
 
 
 PREP = {"overthrust": prep_overthrust, "salt": prep_salt, "mobil2d": prep_mobil2d,
