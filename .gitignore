@@ -11,3 +11,8 @@ results/*timing*
 results_server/*.npy
 results_server/quick_*
 results_server/**/quick_*
+
+# raw open-data downloads (large); the prepared cubes data/raw/open/*.npy are kept
+data/raw/open/*.sgy
+data/raw/open/*.segy
+data/raw/open/*.h5

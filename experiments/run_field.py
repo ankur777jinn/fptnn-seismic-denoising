@@ -34,6 +34,10 @@ def main():
                    help="semi-synthetic test: new noise on the original record every batch (uses it as clean)")
     p.add_argument("--fptnn_only", action="store_true", help="skip the baselines (already in e3_field3d.json)")
     p.add_argument("--tag", default="e3")
+    p.add_argument("--data", default="field3d", help="field3d or a cube from prep_open.py")
+    p.add_argument("--snr_in", type=float, default=None,
+                   help="noise-added test at this input SNR (default: sigma = 0.1 of max, as before)")
+    p.add_argument("--skip_raw", action="store_true", help="only the noise-added test (synthetic data)")
     p.add_argument("--val_frac", type=float, default=0.0,
                    help="hold out this fraction of slices; keep the checkpoint with the lowest held-out SURE")
     a = p.parse_args()
@@ -43,8 +47,9 @@ def main():
     from fptnn.baselines.tnn import tnn_denoise
     from fptnn.model import FPTNN
 
-    X0 = load("field3d")
-    im = IMAGE_MODES["field3d"]
+    X0 = load(a.data)
+    im = IMAGE_MODES[a.data]
+    print(f"{a.data}: {X0.shape}", flush=True)
     res = {"env": env_info(), "args": vars(a), "semi": {}, "raw": {}}
 
     def fptnn_run(Y, X=None, sig=None, fresh=False):
@@ -57,18 +62,22 @@ def main():
 
     # ---------------- (i) semi-synthetic
     rng = np.random.default_rng(201314)
-    sigma = 0.1
-    Y = X0 + sigma * rng.standard_normal(X0.shape)
+    if a.snr_in is None:
+        sigma = 0.1
+        Y = X0 + sigma * rng.standard_normal(X0.shape)
+    else:
+        from fptnn.metrics import add_noise_snr
+        Y, _, sigma = add_noise_snr(X0, a.snr_in, seed=201314)
     res["semi"]["snr_in"] = snr_db(X0, Y)
     print(f"semi-synthetic input SNR {res['semi']['snr_in']:.2f} dB", flush=True)
-    fname = f"{a.tag}_field3d.json"
+    fname = f"{a.tag}_{a.data}.json"
     best_c, best_s = None, -1e9
     for c in ([] if a.fptnn_only else TNN_GRID):
         s = snr_db(X0, tnn_denoise(Y, sigma, im, c))
         if s > best_s:
             best_c, best_s = c, s
     res["semi"]["tnn"] = {"snr": best_s, "c": best_c}
-    cfg = CFG["field3d"]
+    cfg = CFG[a.data]
     if not a.fptnn_only:
         outs = sgk_denoise(Y, cfg["sgk"]["psize"], cfg["sgk"]["step"], K=cfg["sgk"]["K"], perc=SGK_PERC)
         snrs = {k: snr_db(X0, v) for k, v in outs.items()}
@@ -83,6 +92,8 @@ def main():
     print({k: v["snr"] for k, v in res["semi"].items() if isinstance(v, dict)}, flush=True)
     save_json(res, fname)
 
+    if a.skip_raw:
+        return
     # ---------------- (ii) raw field data
     Yr = X0
     # robust global noise estimate (Eq. (24)) on the (t, x) sections
@@ -106,8 +117,8 @@ def main():
         ls = local_similarity(v, noise, a.rect)
         res["raw"][k] = {"removed_rms": float(np.sqrt(np.mean(noise ** 2))),
                          "ls_mean": float(ls.mean()), "ls_p95": float(np.percentile(ls, 95))}
-        np.save(os.path.join(RES, f"vol_{a.tag}_field3d_{k}.npy"), v.astype(np.float32))
-        np.save(os.path.join(RES, f"ls_{a.tag}_field3d_{k}.npy"), ls.astype(np.float32))
+        np.save(os.path.join(RES, f"vol_{a.tag}_{a.data}_{k}.npy"), v.astype(np.float32))
+        np.save(os.path.join(RES, f"ls_{a.tag}_{a.data}_{k}.npy"), ls.astype(np.float32))
         print(k, res["raw"][k], flush=True)
     save_json(res, fname)
 

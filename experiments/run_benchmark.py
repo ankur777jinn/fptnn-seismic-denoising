@@ -22,6 +22,9 @@ CFG = {
     "field3d": {"sgk": dict(psize=(6, 4, 4), step=(2, 2, 2), K=64),
                 "pu": dict(psize=(16, 16, 8), step=(2, 2, 2))},
 }
+for _n in ("overthrust", "salt", "mobil2d", "stratton3d", "poland2d", "marine3d"):   # open 3-D cubes
+    CFG[_n] = {"sgk": dict(psize=(6, 4, 4), step=(3, 3, 3), K=64),
+               "pu": dict(psize=(16, 16, 8), step=(4, 4, 4))}
 TNN_GRID = [0.3, 0.45, 0.6, 0.7, 0.8, 0.9, 1.0, 1.2, 1.5]
 SGK_PERC = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0, 1.5, 2.0, 3.0]
 

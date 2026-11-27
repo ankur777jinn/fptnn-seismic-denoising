@@ -14,7 +14,8 @@ import scipy.io as sio
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "raw")
 
-IMAGE_MODES = {"synth5d": (3, 4), "hyper4d": (1, 2), "field3d": (1, 2)}
+OPEN = ("overthrust", "salt", "mobil2d", "stratton3d", "poland2d", "marine3d")  # experiments/prep_open.py
+IMAGE_MODES = {"synth5d": (3, 4), "hyper4d": (1, 2), "field3d": (1, 2), **{n: (1, 2) for n in OPEN}}
 
 
 def load(name, root=ROOT):
@@ -26,6 +27,8 @@ def load(name, root=ROOT):
         a = np.fromfile(os.path.join(root, "real3d_field.bin"), dtype=np.float32)
         # MATLAB: fread(fid,[300,1000]); reshape(d,300,100,10)  (column-major)
         d = a.reshape(10, 100, 300).transpose(2, 1, 0).astype(np.float64)
+    elif name in OPEN:
+        d = np.load(os.path.join(root, "open", f"{name}.npy")).astype(np.float64)
     else:
         raise ValueError(name)
     d = np.asarray(d, dtype=np.float64)
