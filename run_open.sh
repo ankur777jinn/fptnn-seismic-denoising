@@ -4,6 +4,7 @@
 #   holdout : hold-out SURE, eps 0.1, NO clean data + TNN/SGK/PATCHUNET; raw data too for field sets
 #   fresh   : fresh noise on the clean cube every batch + eps 0.1 (the setting that reproduces the paper)
 # Datasets are spread over the GPUs in $GPUS.  Datasets whose cube is missing are skipped.
+# Training uses random 32x32 patches of the frontal slices (DnCNN practice); inference on full slices.
 # Usage:  GPUS="0 1 2" bash run_open.sh
 set -uo pipefail
 cd "$(dirname "$0")"
@@ -12,7 +13,7 @@ export OMP_NUM_THREADS=6 MKL_NUM_THREADS=6 PYTORCH_CUDA_ALLOC_CONF=expandable_se
 read -ra G <<< "${GPUS:-0 1 2}"
 echo "[$(date +%H:%M:%S)] preparing cubes"
 (cd experiments && python prep_open.py) 2>&1 | tee $L/prep_open.log
-NET="--depth 17 --width 64 --steps ${STEPS:-10000} --batch 128 --div_probes 4 --eps_rel 0.1 --snr_in 0"
+NET="--depth 17 --width 64 --steps ${STEPS:-10000} --batch 128 --div_probes 4 --eps_rel 0.1 --snr_in 0 --crop ${CROP:-32 32}"
 pids=(); i=0
 for d in overthrust salt mobil2d stratton3d poland2d marine3d; do
   [[ -f data/raw/open/$d.npy ]] || { echo "skip $d (no cube)"; continue; }

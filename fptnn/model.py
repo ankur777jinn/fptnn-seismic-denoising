@@ -234,7 +234,8 @@ class FPTNN:
             sgm = ones
             if self.fresh_noise:  # DnCNN-style: clean slice + new white noise of the right per-slice std
                 sgm = ratio[idx].to(dev)
-                y = Xn[idx].to(dev) + sgm.view(-1, 1, 1, 1) * torch.randn_like(y)
+                xc = Xn[idx] if self.crop is None else Xn[idx][:, :, r0:r0 + ch, c0:c0 + cw]
+                y = xc.to(dev) + sgm.view(-1, 1, 1, 1) * torch.randn_like(y)
             if self.eps_mode == "max":
                 epsv = self.eps_rel * y.abs().flatten(1).amax(1).clamp_min(1e-6)
             else:

@@ -38,6 +38,8 @@ def main():
     p.add_argument("--snr_in", type=float, default=None,
                    help="noise-added test at this input SNR (default: sigma = 0.1 of max, as before)")
     p.add_argument("--skip_raw", action="store_true", help="only the noise-added test (synthetic data)")
+    p.add_argument("--crop", type=int, nargs=2, default=None,
+                   help="train on random HxW patches of the slices (inference on full slices)")
     p.add_argument("--val_frac", type=float, default=0.0,
                    help="hold out this fraction of slices; keep the checkpoint with the lowest held-out SURE")
     a = p.parse_args()
@@ -57,7 +59,8 @@ def main():
                   depth=a.depth, width=a.width, steps=a.steps, batch=a.batch,
                   sigma_mode=a.sigma_mode, threads=a.threads, log_every=max(a.steps // 10, 1),
                   div_probes=a.div_probes, div_central=not a.div_forward, eps_rel=a.eps_rel,
-                  fresh_noise=fresh, eval_every=500 if X is not None else 0, val_frac=a.val_frac)
+                  fresh_noise=fresh, eval_every=500 if X is not None else 0, val_frac=a.val_frac,
+                  crop=tuple(a.crop) if a.crop else None)
         return m.fit_denoise(Y, X=X, sigma_true=sig)
 
     # ---------------- (i) semi-synthetic
