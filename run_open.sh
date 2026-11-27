@@ -5,17 +5,18 @@
 #   fresh   : fresh noise on the clean cube every batch + eps 0.1 (the setting that reproduces the paper)
 # Datasets are spread over the GPUs in $GPUS.  Datasets whose cube is missing are skipped.
 # Training uses random 32x32 patches of the frontal slices (DnCNN practice); inference on full slices.
-# Usage:  GPUS="0 1 2" bash run_open.sh
+# Usage:  STEPS=5000 GPUS="0 1 2" DATASETS="overthrust mobil2d poland2d marine3d" bash run_open.sh
 set -uo pipefail
 cd "$(dirname "$0")"
 L=results/logs; mkdir -p $L
 export OMP_NUM_THREADS=6 MKL_NUM_THREADS=6 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 read -ra G <<< "${GPUS:-0 1 2}"
 echo "[$(date +%H:%M:%S)] preparing cubes"
-(cd experiments && python prep_open.py) 2>&1 | tee $L/prep_open.log
+DS=${DATASETS:-overthrust salt mobil2d stratton3d poland2d marine3d}
+(cd experiments && python prep_open.py $DS) 2>&1 | tee $L/prep_open.log
 NET="--depth 17 --width 64 --steps ${STEPS:-10000} --batch 128 --div_probes 4 --eps_rel 0.1 --snr_in 0 --crop ${CROP:-32 32}"
 pids=(); i=0
-for d in overthrust salt mobil2d stratton3d poland2d marine3d; do
+for d in $DS; do
   [[ -f data/raw/open/$d.npy ]] || { echo "skip $d (no cube)"; continue; }
   raw=""; [[ $d == overthrust || $d == salt ]] && raw="--skip_raw"     # synthetic: no raw-data test
   g=${G[$((i % ${#G[@]}))]}; i=$((i + 1))
