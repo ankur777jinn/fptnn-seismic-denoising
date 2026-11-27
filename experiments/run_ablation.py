@@ -31,6 +31,13 @@ VARIANTS = {
     "no_bn":        {"bn": False},                             # no BatchNorm
     "identity_holdout": {"kind": "identity", "val_frac": 0.1},  # debug: SURE collapse on 505 slices
     "dct_holdout":  {"kind": "dct", "val_frac": 0.1},
+    # screen: unstated training details that could explain the paper's SURE numbers
+    "scr_base":     {"eval_every": 500},                                  # reference + oracle pick
+    "scr_fresh":    {"fresh_noise": True, "eval_every": 500},             # new noise every batch
+    "scr_epsmax":   {"eps_mode": "max", "eps_rel": 1e-3, "eval_every": 500},  # eps = max|y|/1000
+    "scr_eps1e-2":  {"eps_rel": 1e-2, "eval_every": 500},
+    "scr_eps1e-4":  {"eps_rel": 1e-4, "eval_every": 500},
+    "scr_skiplp":   {"skip_lowpass": True, "eval_every": 500},            # don't denoise low-pass band
 }
 
 
@@ -80,7 +87,8 @@ def main():
         m = FPTNN(**cfg)
         out, info = m.fit_denoise(Y, X=X, sigma_true=sigma)
         s = snr_db(X, out)
-        print(f"    -> {s:.2f} dB  ({info['total_time_s']:.0f}s)", flush=True)
+        extra = f"  oracle-best {info['oracle_best_snr']:.2f} dB @ {info['oracle_best_step']}"             if "oracle_best_snr" in info else ""
+        print(f"    -> {s:.2f} dB  ({info['total_time_s']:.0f}s){extra}", flush=True)
         res["runs"][name] = {"snr_out": s, "cfg": {k: v for k, v in cfg.items() if k != 'image_modes'},
                              "info": info}
         save_json(res, fname)

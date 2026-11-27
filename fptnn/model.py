@@ -84,7 +84,11 @@ class FPTNN:
                  eps_rel=1e-3, crop=None, seed=0, threads=None, device=None, log_every=100,
                  infer_batch=4096, verbose=True,
                  div_probes=1, div_central=False,          # fix 3: divergence estimator
-                 val_frac=0.0, val_every=500, val_max=4096):  # fix 2: hold-out SURE early stop
+                 val_frac=0.0, val_every=500, val_max=4096,  # fix 2: hold-out SURE early stop
+                 fresh_noise=False,    # screen 1: new noise on the clean slices every batch (needs X)
+                 eval_every=0,         # screen 2: full output SNR every k steps (oracle checkpoint pick)
+                 eps_mode="sigma",     # screen 3: "sigma" eps=eps_rel*sigma | "max" eps=eps_rel*max|y|
+                 skip_lowpass=False):  # screen 4: leave the all-low-pass band untouched
         self.__dict__.update({k: v for k, v in locals().items() if k != "self"})
 
     # --------------------------------------------------------------
@@ -128,6 +132,11 @@ class FPTNN:
             Xt = T.forward(np.transpose(X, perm).astype(np.float64))
             Xs = np.moveaxis(Xt.reshape(n1, n2, -1), 2, 0)
             Xn = torch.from_numpy((Xs / sig[:, None, None]).astype(np.float32)).unsqueeze(1)
+        if self.fresh_noise and (Xn is None or sigma_true is None):
+            raise ValueError("fresh_noise needs X and sigma_true")
+        if self.fresh_noise or self.eval_every:
+            sig_or = slice_sigmas(S, lab, "oracle", T, sigma_true)
+            ratio = torch.from_numpy((sig_or / sig).astype(np.float32))  # noise std in normalised units
         if self.loss == "mse" and Xn is None:
             raise ValueError("loss='mse' needs the clean tensor X")
         self._log(f"[FPTNN] {self.kind}/{self.ftype}/L{self.levels}: {N} slices of "
@@ -144,6 +153,9 @@ class FPTNN:
         # best checkpoint.  Caveat: framelet slices overlap in the original domain, so the
         # held-out noise is correlated with the training noise -> the guard is optimistic.
         train_pool = np.arange(N)
+        if self.skip_lowpass:
+            train_pool = np.flatnonzero(lab != 0)
+            info["n_lowpass_skipped"] = int(N - len(train_pool))
         val = None
         if self.val_frac > 0:
             perm_s = rng.permutation(N)
@@ -181,6 +193,32 @@ class FPTNN:
                       (f"  true-mse {vt:.4f}" if vt is not None else "") +
                       ("  *" if best["step"] == it else ""))
 
+        Xp_clean = np.transpose(X, perm) if X is not None else None
+
+        def _reconstruct():
+            model.eval()
+            out = Sn.clone()
+            keep = np.flatnonzero(lab == 0) if self.skip_lowpass else np.array([], dtype=int)
+            with torch.no_grad():
+                for s in range(0, N, self.infer_batch):
+                    out[s:s + self.infer_batch] = model(Sn[s:s + self.infer_batch].to(dev)).cpu()
+            if len(keep):
+                out[keep] = Sn[keep]
+            model.train()
+            Xs_hat = out.squeeze(1).numpy().astype(np.float64) * sig[:, None, None]
+            return T.inverse(np.moveaxis(Xs_hat, 0, 2).reshape(Yt.shape))
+
+        hist["eval_step"], hist["eval_snr"] = [], []
+        orc = {"snr": -math.inf, "step": 0}
+
+        def _evaluate(it):
+            Xh = _reconstruct()
+            snr = float(20 * np.log10(np.linalg.norm(Xp_clean) / np.linalg.norm(Xp_clean - Xh)))
+            hist["eval_step"].append(it); hist["eval_snr"].append(snr)
+            if snr > orc["snr"]:
+                orc.update(snr=snr, step=it)
+            self._log(f"  [eval] step {it:5d}  output SNR {snr:.2f} dB" + ("  ^" if orc["step"] == it else ""))
+
         model.train()
         run_l, run_t, cnt = 0.0, 0.0, 0
         t_train = time.time()
@@ -193,8 +231,16 @@ class FPTNN:
                 c0 = int(rng.integers(0, n2 - cw + 1))
                 y = y[:, :, r0:r0 + ch, c0:c0 + cw]
             ones = torch.ones(len(idx), device=dev)
+            sgm = ones
+            if self.fresh_noise:  # DnCNN-style: clean slice + new white noise of the right per-slice std
+                sgm = ratio[idx].to(dev)
+                y = Xn[idx].to(dev) + sgm.view(-1, 1, 1, 1) * torch.randn_like(y)
+            if self.eps_mode == "max":
+                epsv = self.eps_rel * y.abs().flatten(1).amax(1).clamp_min(1e-6)
+            else:
+                epsv = self.eps_rel * sgm
             if self.loss == "sure":
-                loss, out = sure_loss(model, y, ones, self.eps_rel * ones,
+                loss, out = sure_loss(model, y, sgm, epsv,
                                       n_probes=self.div_probes, central=self.div_central)
             else:
                 out = model(y)
@@ -220,6 +266,8 @@ class FPTNN:
                 run_l, run_t, cnt = 0.0, 0.0, 0
             if val is not None and (it % self.val_every == 0 or it == self.steps):
                 _validate(it)
+            if self.eval_every and Xp_clean is not None and (it % self.eval_every == 0 or it == self.steps):
+                _evaluate(it)
         info["train_time_s"] = time.time() - t_train
         if val is not None and best["state"] is not None:
             model.load_state_dict(best["state"])
@@ -227,15 +275,11 @@ class FPTNN:
             info["best_val_sure"] = best["sure"]
             self._log(f"  restored best hold-out-SURE checkpoint from step {best['step']}")
 
-        model.eval()
+        if orc["step"]:
+            info["oracle_best_snr"], info["oracle_best_step"] = orc["snr"], orc["step"]
         t_inf = time.time()
-        out = torch.empty_like(Sn)
-        with torch.no_grad():
-            for s in range(0, N, self.infer_batch):
-                out[s:s + self.infer_batch] = model(Sn[s:s + self.infer_batch].to(dev)).cpu()
-        Xs_hat = out.squeeze(1).numpy().astype(np.float64) * sig[:, None, None]
-        Xt_hat = np.moveaxis(Xs_hat, 0, 2).reshape(Yt.shape)
-        Xp_hat = T.inverse(Xt_hat)
+        Xp_hat = _reconstruct()
+        model.eval()
         info["infer_time_s"] = time.time() - t_inf
         info["total_time_s"] = time.time() - t0
         info["hist"] = hist
