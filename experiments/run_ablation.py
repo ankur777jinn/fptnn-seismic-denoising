@@ -43,6 +43,7 @@ VARIANTS = {
     "scr_eps1e-1":  {"eps_rel": 1e-1, "eval_every": 500},
     "scr_fresh_eps1e-2": {"fresh_noise": True, "eps_rel": 1e-2, "eval_every": 500},
     "scr_fresh_eps1e-1": {"fresh_noise": True, "eps_rel": 1e-1, "eval_every": 500},
+    "scr_fresh_eps3e-1": {"fresh_noise": True, "eps_rel": 3e-1, "eval_every": 500},
 }
 
 
