@@ -1,0 +1,64 @@
+stratton3d: (256, 64, 64)
+semi-synthetic input SNR 0.00 dB
+/home1/arti_r/ankur_experiments/fptnn/fptnn-seismic-denoising/fptnn/baselines/patchunet.py:60: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  tot += float(loss) * len(dd)
+[FPTNN] framelet/linear/L1: 768 slices of 64x64, redundancy 3.0, sigma=mad_band
+  step   500  loss 0.0101  true-mse 0.1470  (244s)
+  [val] step   500  sure 0.1445  true-mse 0.1552  *
+  [eval] step   500  output SNR 10.54 dB  ^
+  step  1000  loss -0.1900  true-mse 0.2644  (492s)
+  [val] step  1000  sure 0.1950  true-mse 0.1964
+  [eval] step  1000  output SNR 9.44 dB
+  step  1500  loss -0.0109  true-mse 0.2236  (738s)
+  [val] step  1500  sure 0.1340  true-mse 0.1429  *
+  [eval] step  1500  output SNR 10.50 dB
+  step  2000  loss -0.0239  true-mse 0.1331  (985s)
+  [val] step  2000  sure 0.1315  true-mse 0.1393  *
+  [eval] step  2000  output SNR 10.77 dB  ^
+  step  2500  loss -0.0236  true-mse 0.1935  (1232s)
+  [val] step  2500  sure 0.1460  true-mse 0.1508
+  [eval] step  2500  output SNR 10.37 dB
+  step  3000  loss 0.0061  true-mse 0.1900  (1478s)
+  [val] step  3000  sure 0.1332  true-mse 0.1443
+  [eval] step  3000  output SNR 10.59 dB
+  step  3500  loss -0.0375  true-mse 0.2162  (1725s)
+  [val] step  3500  sure 0.1635  true-mse 0.1748
+  [eval] step  3500  output SNR 9.87 dB
+  step  4000  loss -0.0637  true-mse 0.2497  (1971s)
+  [val] step  4000  sure 0.1468  true-mse 0.1562
+  [eval] step  4000  output SNR 10.36 dB
+  step  4500  loss -0.1377  true-mse 0.2767  (2218s)
+  [val] step  4500  sure 0.1323  true-mse 0.1432
+  [eval] step  4500  output SNR 10.63 dB
+  step  5000  loss -0.3448  true-mse 0.3946  (2460s)
+  [val] step  5000  sure 0.3467  true-mse 0.3611
+  [eval] step  5000  output SNR 6.05 dB
+  restored best hold-out-SURE checkpoint from step 2000
+{'tnn': 10.610880151506239, 'sgk': 11.672815884980757, 'patchunet': 13.044579336406743, 'fptnn': 10.76696880941203}
+[FPTNN] framelet/linear/L1: 768 slices of 64x64, redundancy 3.0, sigma=mad_band
+  step   500  loss -0.0728  (121s)
+  [val] step   500  sure 0.0556  *
+  step  1000  loss -0.1076  (245s)
+  [val] step  1000  sure -0.1658  *
+  step  1500  loss -0.0853  (369s)
+  [val] step  1500  sure -0.2655  *
+  step  2000  loss -0.1959  (493s)
+  [val] step  2000  sure 0.0473
+  step  2500  loss -0.1488  (617s)
+  [val] step  2500  sure 0.0261
+  step  3000  loss -0.1074  (741s)
+  [val] step  3000  sure -0.3386  *
+  step  3500  loss -0.1526  (865s)
+  [val] step  3500  sure -0.3597  *
+  step  4000  loss -0.2574  (989s)
+  [val] step  4000  sure -0.3641  *
+  step  4500  loss -0.3766  (1113s)
+  [val] step  4500  sure -0.2935
+  step  5000  loss -1.2698  (1237s)
+  [val] step  5000  sure 0.2593
+  restored best hold-out-SURE checkpoint from step 4000
+tnn {'removed_rms': 0.009661413309326105, 'ls_mean': 0.0566331191371828, 'ls_p95': 0.12200430475523828}
+sgk {'removed_rms': 0.03315791925205714, 'ls_mean': 0.014869430147207194, 'ls_p95': 0.04268514907077677}
+patchunet {'removed_rms': 0.016421734813229557, 'ls_mean': 0.055620651071249944, 'ls_p95': 0.25742257862655116}
+fptnn {'removed_rms': 0.013095356168307197, 'ls_mean': 0.0012261344286566556, 'ls_p95': 0.0034213565328589527}

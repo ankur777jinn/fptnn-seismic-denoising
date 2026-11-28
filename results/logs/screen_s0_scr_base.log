@@ -1,0 +1,56 @@
+=== synth5d +0.0 dB  scr_base: {'eval_every': 500}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  [eval] step   500  output SNR 4.89 dB  ^
+  [eval] step  1000  output SNR 7.53 dB  ^
+  [eval] step  1500  output SNR 8.33 dB  ^
+  step  2000  loss 0.3207  true-mse 0.4149  (296s)
+  [eval] step  2000  output SNR 8.91 dB  ^
+  [eval] step  2500  output SNR 8.80 dB
+  [eval] step  3000  output SNR 9.33 dB  ^
+  [eval] step  3500  output SNR 9.24 dB
+  step  4000  loss 0.1134  true-mse 0.2711  (590s)
+  [eval] step  4000  output SNR 9.41 dB  ^
+  [eval] step  4500  output SNR 9.45 dB  ^
+  [eval] step  5000  output SNR 9.59 dB  ^
+  [eval] step  5500  output SNR 9.73 dB  ^
+  step  6000  loss 0.0781  true-mse 0.2520  (884s)
+  [eval] step  6000  output SNR 9.90 dB  ^
+  [eval] step  6500  output SNR 10.21 dB  ^
+  [eval] step  7000  output SNR 10.48 dB  ^
+  [eval] step  7500  output SNR 10.21 dB
+  step  8000  loss 0.0515  true-mse 0.2434  (1177s)
+  [eval] step  8000  output SNR 10.35 dB
+  [eval] step  8500  output SNR 10.43 dB
+  [eval] step  9000  output SNR 10.36 dB
+  [eval] step  9500  output SNR 10.49 dB  ^
+  step 10000  loss 0.0351  true-mse 0.2351  (1469s)
+  [eval] step 10000  output SNR 10.64 dB  ^
+    -> 10.64 dB  (1487s)  oracle-best 10.64 dB @ 10000
+=== synth5d +0.0 dB  scr_fresh: {'fresh_noise': True, 'eval_every': 500}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  [eval] step   500  output SNR 4.82 dB  ^
+  [eval] step  1000  output SNR 7.66 dB  ^
+  [eval] step  1500  output SNR 8.89 dB  ^
+  step  2000  loss 0.3825  true-mse 0.3830  (314s)
+  [eval] step  2000  output SNR 9.16 dB  ^
+  [eval] step  2500  output SNR 9.45 dB  ^
+  [eval] step  3000  output SNR 9.87 dB  ^
+  [eval] step  3500  output SNR 10.41 dB  ^
+  step  4000  loss 0.1829  true-mse 0.1827  (635s)
+  [eval] step  4000  output SNR 10.44 dB  ^
+  [eval] step  4500  output SNR 10.61 dB  ^
+  [eval] step  5000  output SNR 10.92 dB  ^
+  [eval] step  5500  output SNR 11.14 dB  ^
+  step  6000  loss 0.1492  true-mse 0.1491  (955s)
+  [eval] step  6000  output SNR 11.28 dB  ^
+  [eval] step  6500  output SNR 11.43 dB  ^
+  [eval] step  7000  output SNR 11.66 dB  ^
+  [eval] step  7500  output SNR 11.79 dB  ^
+  step  8000  loss 0.1267  true-mse 0.1261  (1275s)
+  [eval] step  8000  output SNR 11.88 dB  ^
+  [eval] step  8500  output SNR 11.70 dB
+  [eval] step  9000  output SNR 11.94 dB  ^
+  [eval] step  9500  output SNR 12.17 dB  ^
+  step 10000  loss 0.1118  true-mse 0.1121  (1461s)
+  [eval] step 10000  output SNR 11.87 dB
+    -> 11.87 dB  (1466s)  oracle-best 12.17 dB @ 9500

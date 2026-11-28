@@ -1,0 +1,58 @@
+=== hyper4d +0.0 dB  identity_holdout: {'kind': 'identity', 'val_frac': 0.1}
+[FPTNN] identity/linear/L1: 505 slices of 32x32, redundancy 1.0, sigma=mad_band
+  [val] step   500  sure 0.1648  true-mse 0.1579  *
+  [val] step  1000  sure 0.1360  true-mse 0.1306  *
+  [val] step  1500  sure 0.1424  true-mse 0.1378
+  step  2000  loss 0.0691  true-mse 0.1882  (232s)
+  [val] step  2000  sure 0.1569  true-mse 0.1526
+  [val] step  2500  sure 0.2094  true-mse 0.1911
+  [val] step  3000  sure 0.2143  true-mse 0.2109
+  [val] step  3500  sure 0.2588  true-mse 0.2604
+  step  4000  loss -0.1551  true-mse 0.1954  (469s)
+  [val] step  4000  sure 0.3251  true-mse 0.3214
+  [val] step  4500  sure 0.3740  true-mse 0.3800
+  [val] step  5000  sure 0.5726  true-mse 0.5434
+  [val] step  5500  sure 0.7819  true-mse 0.7932
+  step  6000  loss -0.6476  true-mse 0.4964  (705s)
+  [val] step  6000  sure 1.2678  true-mse 1.2798
+  [val] step  6500  sure 1.9705  true-mse 2.0120
+  [val] step  7000  sure 3.6646  true-mse 3.7069
+  [val] step  7500  sure 7.1127  true-mse 7.1173
+  step  8000  loss -4.8089  true-mse 2.6114  (942s)
+  [val] step  8000  sure 14.6765  true-mse 14.7534
+  [val] step  8500  sure 43.7518  true-mse 43.9255
+  [val] step  9000  sure 79.2211  true-mse 79.2662
+  [val] step  9500  sure 159.0344  true-mse 159.2624
+  step 10000  loss -29.1196  true-mse 15.9893  (1178s)
+  [val] step 10000  sure 280.2444  true-mse 280.3899
+  restored best hold-out-SURE checkpoint from step 1000
+    -> 8.90 dB  (1179s)
+=== hyper4d +0.0 dB  dct_holdout: {'kind': 'dct', 'val_frac': 0.1}
+[FPTNN] dct/linear/L1: 505 slices of 32x32, redundancy 1.0, sigma=mad_band
+  [val] step   500  sure 0.1363  true-mse 0.1457  *
+  [val] step  1000  sure 0.1067  true-mse 0.1118  *
+  [val] step  1500  sure 0.1254  true-mse 0.1150
+  step  2000  loss 0.0316  true-mse 0.1619  (237s)
+  [val] step  2000  sure 0.1463  true-mse 0.1389
+  [val] step  2500  sure 0.1552  true-mse 0.1591
+  [val] step  3000  sure 0.1876  true-mse 0.1857
+  [val] step  3500  sure 0.2461  true-mse 0.2354
+  step  4000  loss -0.1996  true-mse 0.1757  (473s)
+  [val] step  4000  sure 0.2772  true-mse 0.2822
+  [val] step  4500  sure 0.4035  true-mse 0.3838
+  [val] step  5000  sure 0.5602  true-mse 0.5370
+  [val] step  5500  sure 0.8418  true-mse 0.8027
+  step  6000  loss -0.7114  true-mse 0.4952  (710s)
+  [val] step  6000  sure 1.2802  true-mse 1.2538
+  [val] step  6500  sure 1.9953  true-mse 1.9852
+  [val] step  7000  sure 3.2339  true-mse 3.1786
+  [val] step  7500  sure 5.4234  true-mse 5.2529
+  step  8000  loss -4.6376  true-mse 2.4893  (946s)
+  [val] step  8000  sure 8.7719  true-mse 8.5708
+  [val] step  8500  sure 12.7029  true-mse 12.5415
+  [val] step  9000  sure 17.3408  true-mse 17.1086
+  [val] step  9500  sure 22.3321  true-mse 22.1145
+  step 10000  loss -21.0711  true-mse 9.8857  (1183s)
+  [val] step 10000  sure 28.4892  true-mse 28.2462
+  restored best hold-out-SURE checkpoint from step 1000
+    -> 9.83 dB  (1183s)

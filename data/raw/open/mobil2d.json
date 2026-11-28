@@ -1,0 +1,21 @@
+{
+ "source": "Mobil AVO Viking Graben line 12, open.source.geoscience",
+ "dt_ms": 4.0,
+ "channels": 120,
+ "n_shots_full": 1001,
+ "crop_start": [
+  100,
+  0,
+  100
+ ],
+ "crop_shape": [
+  384,
+  120,
+  24
+ ],
+ "shape": [
+  384,
+  120,
+  24
+ ]
+}

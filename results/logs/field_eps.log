@@ -1,0 +1,38 @@
+semi-synthetic input SNR -2.77 dB
+[FPTNN] framelet/linear/L1: 900 slices of 100x10, redundancy 3.0, sigma=mad_band
+  [eval] step   500  output SNR 3.99 dB  ^
+  step  1000  loss -0.1395  true-mse 0.4081  (456s)
+  [eval] step  1000  output SNR 4.25 dB  ^
+  [eval] step  1500  output SNR 6.01 dB  ^
+  step  2000  loss -0.0297  true-mse 0.2978  (911s)
+  [eval] step  2000  output SNR 4.72 dB
+  [eval] step  2500  output SNR 4.89 dB
+  step  3000  loss -0.0433  true-mse 0.2954  (2209s)
+  [eval] step  3000  output SNR 5.01 dB
+  [eval] step  3500  output SNR 1.78 dB
+  step  4000  loss -0.0611  true-mse 0.4226  (3604s)
+  [eval] step  4000  output SNR 3.14 dB
+  [eval] step  4500  output SNR 4.14 dB
+  step  5000  loss 0.0053  true-mse 0.4624  (4981s)
+  [eval] step  5000  output SNR 1.91 dB
+  [eval] step  5500  output SNR 4.22 dB
+  step  6000  loss -0.1047  true-mse 0.5428  (6567s)
+  [eval] step  6000  output SNR 4.06 dB
+  [eval] step  6500  output SNR 1.79 dB
+  step  7000  loss -0.3180  true-mse 0.5885  (8153s)
+  [eval] step  7000  output SNR 3.31 dB
+  [eval] step  7500  output SNR 4.46 dB
+  step  8000  loss -0.6841  true-mse 0.9224  (9242s)
+  [eval] step  8000  output SNR 4.73 dB
+  [eval] step  8500  output SNR -5.62 dB
+  step  9000  loss -1.4022  true-mse 1.2403  (10149s)
+  [eval] step  9000  output SNR -4.37 dB
+  [eval] step  9500  output SNR -8.14 dB
+  step 10000  loss -2.1927  true-mse 1.5536  (11056s)
+  [eval] step 10000  output SNR -9.99 dB
+{'fptnn': -9.988191519334121}
+[FPTNN] framelet/linear/L1: 900 slices of 100x10, redundancy 3.0, sigma=mad_band
+  step  1000  loss -0.1747  (904s)
+  step  2000  loss -0.2800  (1808s)
+  step  3000  loss -0.2293  (2589s)
+  step  4000  loss -0.3469  (3547s)

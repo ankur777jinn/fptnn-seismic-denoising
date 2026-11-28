@@ -1,0 +1,23 @@
+{
+ "source": "Stratton 3D processed, open.source.geoscience",
+ "dt_ms": 2.0,
+ "n_inline": 309,
+ "n_xline": 230,
+ "grid": "inferred from trace order",
+ "grid_score": 0.084,
+ "crop_start": [
+  622,
+  122,
+  83
+ ],
+ "crop_shape": [
+  256,
+  64,
+  64
+ ],
+ "shape": [
+  256,
+  64,
+  64
+ ]
+}

@@ -1,0 +1,13 @@
+=== hyper4d  input +7.5 dB  fptnn
+[FPTNN] framelet/linear/L1: 4545 slices of 32x32, redundancy 9.0, sigma=mad_band
+  step 10000  loss 0.1843  true-mse 0.2741  (723s)
+  step 20000  loss 0.0520  true-mse 0.1700  (1448s)
+  step 30000  loss 0.0362  true-mse 0.1622  (2173s)
+  step 40000  loss 0.0325  true-mse 0.1574  (2898s)
+  step 50000  loss 0.0247  true-mse 0.1536  (3623s)
+  step 60000  loss 0.0140  true-mse 0.1515  (4348s)
+  step 70000  loss 0.0112  true-mse 0.1514  (5073s)
+  step 80000  loss 0.0082  true-mse 0.1520  (5798s)
+  step 90000  loss 0.0025  true-mse 0.1501  (6434s)
+  step 100000  loss -0.0039  true-mse 0.1500  (7067s)
+    -> 20.42 dB  (7070.1s)

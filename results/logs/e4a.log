@@ -1,0 +1,98 @@
+=== hyper4d +0.0 dB  base: {}
+[FPTNN] framelet/linear/L1: 4545 slices of 32x32, redundancy 9.0, sigma=mad_band
+  step     6  loss 0.9892  true-mse 1.0910  (1s)
+  step    12  loss 0.9472  true-mse 1.0460  (1s)
+  step    18  loss 0.9139  true-mse 0.9989  (1s)
+  step    24  loss 0.8772  true-mse 0.9499  (2s)
+  step    30  loss 0.8692  true-mse 0.9376  (2s)
+    -> 0.49 dB  (8s)
+=== hyper4d +0.0 dB  haar: {'ftype': 'haar', 'bc': 'periodic'}
+[FPTNN] framelet/haar/L1: 2020 slices of 32x32, redundancy 4.0, sigma=mad_band
+  step     6  loss 0.9896  true-mse 0.9897  (0s)
+  step    12  loss 0.9485  true-mse 0.9600  (1s)
+  step    18  loss 0.9130  true-mse 0.9180  (1s)
+  step    24  loss 0.8752  true-mse 0.8902  (1s)
+  step    30  loss 0.8612  true-mse 0.8770  (1s)
+    -> 0.58 dB  (2s)
+=== hyper4d +0.0 dB  cubic: {'ftype': 'cubic'}
+[FPTNN] framelet/cubic/L1: 12625 slices of 32x32, redundancy 25.0, sigma=mad_band
+  step     6  loss 0.9865  true-mse 1.1043  (0s)
+  step    12  loss 0.9435  true-mse 1.0142  (1s)
+  step    18  loss 0.9087  true-mse 1.0300  (1s)
+  step    24  loss 0.8806  true-mse 0.9392  (1s)
+  step    30  loss 0.8703  true-mse 1.0497  (2s)
+    -> 0.42 dB  (4s)
+=== hyper4d +0.0 dB  linear_L2: {'levels': 2}
+[FPTNN] framelet/linear/L2: 12625 slices of 32x32, redundancy 25.0, sigma=mad_band
+  step     6  loss 0.9889  true-mse 1.1973  (0s)
+  step    12  loss 0.9505  true-mse 1.1631  (1s)
+  step    18  loss 0.9123  true-mse 1.0553  (1s)
+  step    24  loss 0.8929  true-mse 1.1206  (1s)
+  step    30  loss 0.8759  true-mse 0.9999  (1s)
+    -> 0.50 dB  (3s)
+=== hyper4d +0.0 dB  dct: {'kind': 'dct'}
+[FPTNN] dct/linear/L1: 505 slices of 32x32, redundancy 1.0, sigma=mad_band
+  step     6  loss 0.9891  true-mse 0.9857  (0s)
+  step    12  loss 0.9582  true-mse 0.9605  (1s)
+  step    18  loss 0.9146  true-mse 0.9079  (1s)
+  step    24  loss 0.8735  true-mse 0.8850  (1s)
+  step    30  loss 0.8654  true-mse 0.8777  (1s)
+    -> 0.42 dB  (1s)
+=== hyper4d +0.0 dB  identity: {'kind': 'identity'}
+[FPTNN] identity/linear/L1: 505 slices of 32x32, redundancy 1.0, sigma=mad_band
+  step     6  loss 0.9894  true-mse 1.0011  (0s)
+  step    12  loss 0.9494  true-mse 0.9519  (1s)
+  step    18  loss 0.9123  true-mse 0.9148  (1s)
+  step    24  loss 0.8777  true-mse 0.8949  (1s)
+  step    30  loss 0.8652  true-mse 0.8827  (1s)
+    -> 0.62 dB  (1s)
+=== hyper4d +0.0 dB  sig_global: {'sigma_mode': 'mad_global'}
+[FPTNN] framelet/linear/L1: 4545 slices of 32x32, redundancy 9.0, sigma=mad_global
+  step     6  loss 0.9889  true-mse 0.9914  (0s)
+  step    12  loss 0.9453  true-mse 0.9489  (1s)
+  step    18  loss 0.9096  true-mse 0.9122  (1s)
+  step    24  loss 0.8739  true-mse 0.8900  (1s)
+  step    30  loss 0.8632  true-mse 0.8793  (1s)
+    -> 0.51 dB  (2s)
+=== hyper4d +0.0 dB  sig_oracle: {'sigma_mode': 'oracle'}
+[FPTNN] framelet/linear/L1: 4545 slices of 32x32, redundancy 9.0, sigma=oracle
+  step     6  loss 0.9890  true-mse 0.9829  (0s)
+  step    12  loss 0.9453  true-mse 0.9408  (1s)
+  step    18  loss 0.9107  true-mse 0.9052  (1s)
+  step    24  loss 0.8745  true-mse 0.8830  (1s)
+  step    30  loss 0.8646  true-mse 0.8729  (1s)
+    -> 0.50 dB  (2s)
+=== hyper4d +0.0 dB  loss_mse: {'loss': 'mse'}
+[FPTNN] framelet/linear/L1: 4545 slices of 32x32, redundancy 9.0, sigma=mad_band
+  step     6  loss 1.0902  true-mse 1.0902  (0s)
+  step    12  loss 1.0393  true-mse 1.0393  (0s)
+  step    18  loss 0.9812  true-mse 0.9812  (0s)
+  step    24  loss 0.9254  true-mse 0.9254  (0s)
+  step    30  loss 0.9082  true-mse 0.9082  (0s)
+    -> 0.63 dB  (1s)
+=== hyper4d +0.0 dB  slices_tx: {'image_modes': 'tx'}
+[FPTNN] framelet/linear/L1: 1440 slices of 101x32, redundancy 9.0, sigma=mad_band
+  step     6  loss 0.9846  true-mse 1.0714  (1s)
+  step    12  loss 0.9434  true-mse 0.9921  (1s)
+  step    18  loss 0.8978  true-mse 0.9146  (1s)
+  step    24  loss 0.8719  true-mse 0.9898  (2s)
+  step    30  loss 0.8519  true-mse 0.9167  (2s)
+    -> 0.66 dB  (3s)
+=== hyper4d +0.0 dB  div_fwd1: {'div_probes': 1, 'div_central': False}
+[FPTNN] framelet/linear/L1: 4545 slices of 32x32, redundancy 9.0, sigma=mad_band
+  step     6  loss 0.9828  true-mse 1.0920  (0s)
+  step    12  loss 0.9513  true-mse 1.0513  (0s)
+  step    18  loss 0.9314  true-mse 1.0115  (0s)
+  step    24  loss 0.9124  true-mse 0.9683  (0s)
+  step    30  loss 0.8973  true-mse 0.9592  (0s)
+    -> 0.41 dB  (1s)
+=== hyper4d +0.0 dB  holdout: {'val_frac': 0.1}
+[FPTNN] framelet/linear/L1: 4545 slices of 32x32, redundancy 9.0, sigma=mad_band
+  step     6  loss 0.9887  true-mse 1.0496  (0s)
+  step    12  loss 0.9505  true-mse 0.9911  (1s)
+  step    18  loss 0.9116  true-mse 1.0286  (1s)
+  step    24  loss 0.8812  true-mse 0.9953  (1s)
+  step    30  loss 0.8591  true-mse 0.9214  (1s)
+  [val] step    30  sure 0.8914  true-mse 0.9586  *
+  restored best hold-out-SURE checkpoint from step 30
+    -> 0.51 dB  (2s)

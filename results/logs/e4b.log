@@ -1,0 +1,82 @@
+=== synth5d +0.0 dB  base: {}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  step     6  loss 0.9917  true-mse 0.9998  (1s)
+  step    12  loss 0.9296  true-mse 1.0196  (1s)
+  step    18  loss 0.9199  true-mse 0.9812  (2s)
+  step    24  loss 0.8966  true-mse 0.9870  (2s)
+  step    30  loss 0.9215  true-mse 0.9376  (2s)
+    -> 0.36 dB  (12s)
+=== synth5d +0.0 dB  haar: {'ftype': 'haar', 'bc': 'periodic'}
+[FPTNN] framelet/haar/L1: 80000 slices of 10x10, redundancy 8.0, sigma=mad_band
+  step     6  loss 0.9929  true-mse 0.9878  (0s)
+  step    12  loss 0.9318  true-mse 0.9014  (1s)
+  step    18  loss 0.9165  true-mse 0.8914  (1s)
+  step    24  loss 0.8956  true-mse 0.8762  (1s)
+  step    30  loss 0.9095  true-mse 0.8695  (1s)
+    -> 0.39 dB  (3s)
+=== synth5d +0.0 dB  dct: {'kind': 'dct'}
+[FPTNN] dct/linear/L1: 10000 slices of 10x10, redundancy 1.0, sigma=mad_band
+  step     6  loss 0.9905  true-mse 0.9423  (0s)
+  step    12  loss 0.9228  true-mse 0.9273  (1s)
+  step    18  loss 0.9241  true-mse 0.9149  (1s)
+  step    24  loss 0.8841  true-mse 0.8994  (1s)
+  step    30  loss 0.9069  true-mse 0.8646  (1s)
+    -> 0.33 dB  (1s)
+=== synth5d +0.0 dB  identity: {'kind': 'identity'}
+[FPTNN] identity/linear/L1: 10000 slices of 10x10, redundancy 1.0, sigma=mad_band
+  step     6  loss 0.9936  true-mse 0.9471  (0s)
+  step    12  loss 0.9306  true-mse 0.9173  (0s)
+  step    18  loss 0.9252  true-mse 0.8951  (1s)
+  step    24  loss 0.8980  true-mse 0.8720  (1s)
+  step    30  loss 0.9199  true-mse 0.8682  (1s)
+    -> 0.38 dB  (1s)
+=== synth5d +0.0 dB  sig_global: {'sigma_mode': 'mad_global'}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_global
+  step     6  loss 0.9914  true-mse 0.9466  (0s)
+  step    12  loss 0.9278  true-mse 0.9143  (1s)
+  step    18  loss 0.9165  true-mse 0.8859  (1s)
+  step    24  loss 0.8946  true-mse 0.8904  (1s)
+  step    30  loss 0.9236  true-mse 0.8781  (1s)
+    -> 0.34 dB  (5s)
+=== synth5d +0.0 dB  sig_oracle: {'sigma_mode': 'oracle'}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=oracle
+  step     6  loss 0.9918  true-mse 0.9898  (0s)
+  step    12  loss 0.9287  true-mse 0.9565  (0s)
+  step    18  loss 0.9182  true-mse 0.9273  (1s)
+  step    24  loss 0.8957  true-mse 0.9311  (1s)
+  step    30  loss 0.9236  true-mse 0.9183  (1s)
+    -> 0.34 dB  (8s)
+=== synth5d +0.0 dB  loss_mse: {'loss': 'mse'}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  step     6  loss 0.9997  true-mse 0.9997  (0s)
+  step    12  loss 1.0116  true-mse 1.0116  (0s)
+  step    18  loss 0.9599  true-mse 0.9599  (0s)
+  step    24  loss 0.9546  true-mse 0.9546  (0s)
+  step    30  loss 0.8984  true-mse 0.8984  (0s)
+    -> 0.54 dB  (8s)
+=== synth5d +0.0 dB  slices_tx: {'image_modes': 'tx'}
+[FPTNN] framelet/linear/L1: 27000 slices of 100x10, redundancy 27.0, sigma=mad_band
+  step     6  loss 0.9899  true-mse 1.0617  (0s)
+  step    12  loss 0.9483  true-mse 1.0301  (1s)
+  step    18  loss 0.9137  true-mse 1.0339  (1s)
+  step    24  loss 0.8871  true-mse 1.0171  (1s)
+  step    30  loss 0.8689  true-mse 0.8984  (1s)
+    -> 0.56 dB  (6s)
+=== synth5d +0.0 dB  div_fwd1: {'div_probes': 1, 'div_central': False}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  step     6  loss 1.0048  true-mse 1.0008  (0s)
+  step    12  loss 0.9781  true-mse 1.0251  (0s)
+  step    18  loss 0.9344  true-mse 0.9916  (1s)
+  step    24  loss 0.9251  true-mse 1.0003  (1s)
+  step    30  loss 0.9528  true-mse 0.9520  (1s)
+    -> 0.30 dB  (8s)
+=== synth5d +0.0 dB  holdout: {'val_frac': 0.1}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  step     6  loss 0.9932  true-mse 1.0822  (0s)
+  step    12  loss 0.9282  true-mse 0.9501  (1s)
+  step    18  loss 0.9274  true-mse 0.9969  (1s)
+  step    24  loss 0.9061  true-mse 1.0037  (1s)
+  step    30  loss 0.9183  true-mse 0.9546  (2s)
+  [val] step    30  sure 0.9154  true-mse 0.9781  *
+  restored best hold-out-SURE checkpoint from step 30
+    -> 0.40 dB  (9s)

@@ -1,0 +1,24 @@
+{
+ "source": "Netherlands F3, facies benchmark (Zenodo 3755060, MIT) train_seismic.npy",
+ "time_axis_in_file": 2,
+ "file_shape": [
+  401,
+  701,
+  255
+ ],
+ "crop_start": [
+  0,
+  168,
+  318
+ ],
+ "crop_shape": [
+  255,
+  64,
+  64
+ ],
+ "shape": [
+  255,
+  64,
+  64
+ ]
+}

@@ -1,0 +1,96 @@
+=== synth5d +0.0 dB  d8_w16: {'depth': 8, 'width': 16}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  step     6  loss 0.9962  true-mse 1.0043  (2s)
+  step    12  loss 0.9456  true-mse 1.0345  (2s)
+  step    18  loss 0.9410  true-mse 1.0027  (4s)
+  step    24  loss 0.9276  true-mse 1.0113  (5s)
+  step    30  loss 0.9547  true-mse 0.9726  (6s)
+    -> 0.24 dB  (18s)
+=== synth5d +0.0 dB  d8_w32: {'depth': 8, 'width': 32}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  step     6  loss 0.9913  true-mse 0.9987  (0s)
+  step    12  loss 0.9221  true-mse 1.0114  (1s)
+  step    18  loss 0.9017  true-mse 0.9597  (1s)
+  step    24  loss 0.8733  true-mse 0.9580  (1s)
+  step    30  loss 0.8970  true-mse 0.9102  (2s)
+    -> 0.54 dB  (10s)
+=== synth5d +0.0 dB  d8_w64: {'depth': 8, 'width': 64}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  step     6  loss 0.9683  true-mse 0.9761  (0s)
+  step    12  loss 0.8560  true-mse 0.9338  (1s)
+  step    18  loss 0.7765  true-mse 0.8291  (1s)
+  step    24  loss 0.7109  true-mse 0.7989  (2s)
+  step    30  loss 0.7307  true-mse 0.7524  (2s)
+    -> 1.49 dB  (14s)
+=== synth5d +0.0 dB  d12_w16: {'depth': 12, 'width': 16}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  step     6  loss 1.0051  true-mse 1.0138  (1s)
+  step    12  loss 0.9709  true-mse 1.0662  (1s)
+  step    18  loss 0.9878  true-mse 1.0519  (2s)
+  step    24  loss 0.9714  true-mse 1.0647  (2s)
+  step    30  loss 0.9991  true-mse 1.0196  (3s)
+    -> 0.02 dB  (9s)
+=== synth5d +0.0 dB  d12_w32: {'depth': 12, 'width': 32}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  step     6  loss 1.0047  true-mse 1.0127  (1s)
+  step    12  loss 0.9667  true-mse 1.0609  (1s)
+  step    18  loss 0.9793  true-mse 1.0465  (1s)
+  step    24  loss 0.9685  true-mse 1.0556  (2s)
+  step    30  loss 0.9899  true-mse 1.0104  (2s)
+    -> 0.06 dB  (12s)
+=== synth5d +0.0 dB  d12_w64: {'depth': 12, 'width': 64}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  step     6  loss 1.0026  true-mse 1.0100  (1s)
+  step    12  loss 0.9624  true-mse 1.0573  (1s)
+  step    18  loss 0.9774  true-mse 1.0365  (2s)
+  step    24  loss 0.9585  true-mse 1.0528  (2s)
+  step    30  loss 0.9893  true-mse 1.0080  (3s)
+    -> 0.07 dB  (22s)
+=== synth5d +0.0 dB  d17_w16: {'depth': 17, 'width': 16}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  step     6  loss 1.0069  true-mse 1.0143  (3s)
+  step    12  loss 0.9724  true-mse 1.0671  (5s)
+  step    18  loss 0.9880  true-mse 1.0564  (8s)
+  step    24  loss 0.9799  true-mse 1.0710  (10s)
+  step    30  loss 1.0039  true-mse 1.0228  (13s)
+    -> 0.00 dB  (23s)
+=== synth5d +0.0 dB  d17_w32: {'depth': 17, 'width': 32}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  step     6  loss 1.0074  true-mse 1.0145  (1s)
+  step    12  loss 0.9738  true-mse 1.0692  (1s)
+  step    18  loss 0.9847  true-mse 1.0547  (2s)
+  step    24  loss 0.9824  true-mse 1.0702  (3s)
+  step    30  loss 1.0033  true-mse 1.0236  (3s)
+    -> -0.00 dB  (12s)
+=== synth5d +0.0 dB  d17_w64: {'depth': 17, 'width': 64}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  step     6  loss 1.0062  true-mse 1.0147  (1s)
+  step    12  loss 0.9766  true-mse 1.0694  (2s)
+  step    18  loss 0.9901  true-mse 1.0591  (2s)
+  step    24  loss 0.9780  true-mse 1.0721  (3s)
+  step    30  loss 1.0020  true-mse 1.0248  (4s)
+    -> -0.01 dB  (27s)
+=== synth5d +0.0 dB  d20_w16: {'depth': 20, 'width': 16}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  step     6  loss 1.0072  true-mse 1.0144  (1s)
+  step    12  loss 0.9747  true-mse 1.0678  (2s)
+  step    18  loss 0.9963  true-mse 1.0562  (3s)
+  step    24  loss 0.9722  true-mse 1.0711  (3s)
+  step    30  loss 1.0157  true-mse 1.0236  (4s)
+    -> -0.00 dB  (12s)
+=== synth5d +0.0 dB  d20_w32: {'depth': 20, 'width': 32}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  step     6  loss 1.0052  true-mse 1.0151  (1s)
+  step    12  loss 0.9748  true-mse 1.0695  (1s)
+  step    18  loss 0.9860  true-mse 1.0575  (2s)
+  step    24  loss 0.9691  true-mse 1.0701  (3s)
+  step    30  loss 1.0009  true-mse 1.0256  (6s)
+    -> -0.00 dB  (23s)
+=== synth5d +0.0 dB  d20_w64: {'depth': 20, 'width': 64}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  step     6  loss 1.0058  true-mse 1.0151  (3s)
+  step    12  loss 0.9784  true-mse 1.0689  (6s)
+  step    18  loss 0.9909  true-mse 1.0564  (9s)
+  step    24  loss 0.9873  true-mse 1.0747  (12s)
+  step    30  loss 0.9972  true-mse 1.0259  (15s)
+    -> -0.00 dB  (46s)

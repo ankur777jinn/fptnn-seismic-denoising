@@ -1,0 +1,21 @@
+{
+ "source": "Zenodo 4252588 overthrust_3D_true_model.h5",
+ "h5_key": "m",
+ "depth_axis_in_file": 0,
+ "model": "conv. Gardner + Ricker f0=0.06/sample",
+ "crop_start": [
+  10,
+  352,
+  368
+ ],
+ "crop_shape": [
+  187,
+  96,
+  64
+ ],
+ "shape": [
+  187,
+  96,
+  64
+ ]
+}

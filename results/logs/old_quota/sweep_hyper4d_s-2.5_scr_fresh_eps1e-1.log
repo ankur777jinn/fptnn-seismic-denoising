@@ -1,0 +1,40 @@
+=== hyper4d -2.5 dB  scr_fresh_eps1e-1: {'fresh_noise': True, 'eps_rel': 0.1, 'eval_every': 500}
+[FPTNN] framelet/linear/L1: 4545 slices of 32x32, redundancy 9.0, sigma=mad_band
+  [eval] step   500  output SNR 15.67 dB  ^
+  [eval] step  1000  output SNR 16.46 dB  ^
+  [eval] step  1500  output SNR 17.04 dB  ^
+  step  2000  loss 0.0460  true-mse 0.0356  (1554s)
+  [eval] step  2000  output SNR 17.80 dB  ^
+  [eval] step  2500  output SNR 17.95 dB  ^
+  [eval] step  3000  output SNR 18.22 dB  ^
+  [eval] step  3500  output SNR 18.19 dB
+  step  4000  loss 0.0249  true-mse 0.0145  (2880s)
+  [eval] step  4000  output SNR 18.74 dB  ^
+  [eval] step  4500  output SNR 19.12 dB  ^
+  [eval] step  5000  output SNR 18.89 dB
+  [eval] step  5500  output SNR 19.41 dB  ^
+  step  6000  loss 0.0219  true-mse 0.0115  (4145s)
+  [eval] step  6000  output SNR 19.44 dB  ^
+  [eval] step  6500  output SNR 19.75 dB  ^
+  [eval] step  7000  output SNR 19.63 dB
+  [eval] step  7500  output SNR 19.89 dB  ^
+  step  8000  loss 0.0203  true-mse 0.0097  (5411s)
+  [eval] step  8000  output SNR 19.73 dB
+  [eval] step  8500  output SNR 19.89 dB
+  [eval] step  9000  output SNR 19.24 dB
+  [eval] step  9500  output SNR 20.01 dB  ^
+  step 10000  loss 0.0191  true-mse 0.0086  (6677s)
+  [eval] step 10000  output SNR 20.22 dB  ^
+    -> 20.22 dB  (6681s)  oracle-best 20.22 dB @ 10000
+OSError: [Errno 122] Disk quota exceeded
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home1/arti_r/ankur_experiments/fptnn/fptnn-seismic-denoising/experiments/run_ablation.py", line 104, in <module>
+    main()
+  File "/home1/arti_r/ankur_experiments/fptnn/fptnn-seismic-denoising/experiments/run_ablation.py", line 100, in main
+    save_json(res, fname)
+  File "/home1/arti_r/ankur_experiments/fptnn/fptnn-seismic-denoising/experiments/common.py", line 17, in save_json
+    with open(path, "w") as f:
+OSError: [Errno 122] Disk quota exceeded

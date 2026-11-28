@@ -1,0 +1,24 @@
+poland2d: (512, 96, 24)
+semi-synthetic input SNR -0.00 dB
+[FPTNN] framelet/linear/L1: 1536 slices of 96x24, redundancy 3.0, sigma=mad_band
+  step   500  loss 0.0792  true-mse 0.0700  (157s)
+  [eval] step   500  output SNR 19.38 dB  ^
+  step  1000  loss 0.0242  true-mse 0.0143  (342s)
+  [eval] step  1000  output SNR 20.49 dB  ^
+  step  1500  loss 0.0199  true-mse 0.0101  (526s)
+  [eval] step  1500  output SNR 18.66 dB
+  step  2000  loss 0.0179  true-mse 0.0081  (711s)
+  [eval] step  2000  output SNR 20.72 dB  ^
+  step  2500  loss 0.0167  true-mse 0.0071  (896s)
+  [eval] step  2500  output SNR 21.05 dB  ^
+  step  3000  loss 0.0156  true-mse 0.0059  (1080s)
+  [eval] step  3000  output SNR 21.94 dB  ^
+  step  3500  loss 0.0146  true-mse 0.0050  (1265s)
+  [eval] step  3500  output SNR 21.71 dB
+  step  4000  loss 0.0146  true-mse 0.0047  (1449s)
+  [eval] step  4000  output SNR 22.30 dB  ^
+  step  4500  loss 0.0139  true-mse 0.0041  (1634s)
+  [eval] step  4500  output SNR 22.58 dB  ^
+  step  5000  loss 0.0137  true-mse 0.0038  (1819s)
+  [eval] step  5000  output SNR 22.70 dB  ^
+{'fptnn': 22.70231154176033}

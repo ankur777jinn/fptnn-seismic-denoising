@@ -1,0 +1,28 @@
+semi-synthetic input SNR -2.77 dB
+[FPTNN] framelet/linear/L1: 900 slices of 100x10, redundancy 3.0, sigma=mad_band
+  step     3  loss 0.9945  true-mse 0.9715  (0s)
+  step     6  loss 0.9877  true-mse 0.9663  (1s)
+  step     9  loss 0.9687  true-mse 0.9591  (1s)
+  step    12  loss 0.9355  true-mse 0.9241  (1s)
+  step    15  loss 0.9261  true-mse 0.9122  (1s)
+  step    18  loss 0.9038  true-mse 0.8740  (1s)
+  step    21  loss 0.8992  true-mse 0.8763  (1s)
+  step    24  loss 0.8705  true-mse 0.8693  (1s)
+  step    27  loss 0.8777  true-mse 0.8552  (1s)
+  step    30  loss 0.8656  true-mse 0.8641  (2s)
+{'tnn': 5.874169342395023, 'sgk': 7.789698650965951, 'patchunet': 8.193952362854327, 'fptnn': -2.193018165904401}
+[FPTNN] framelet/linear/L1: 900 slices of 100x10, redundancy 3.0, sigma=mad_band
+  step     3  loss 0.9992  (0s)
+  step     6  loss 1.0060  (0s)
+  step     9  loss 1.0017  (0s)
+  step    12  loss 0.9833  (0s)
+  step    15  loss 0.9845  (1s)
+  step    18  loss 0.9771  (1s)
+  step    21  loss 0.9783  (1s)
+  step    24  loss 0.9554  (1s)
+  step    27  loss 0.9679  (1s)
+  step    30  loss 0.9580  (1s)
+tnn {'removed_rms': 0.011021937362393902, 'ls_mean': 0.0761334565286888, 'ls_p95': 0.21565490275431512}
+sgk {'removed_rms': 0.022574282992108903, 'ls_mean': 0.03448702596203488, 'ls_p95': 0.08841688664223454}
+patchunet {'removed_rms': 0.016666886584430433, 'ls_mean': 0.002784005875003415, 'ls_p95': 0.013344079182821881}
+fptnn {'removed_rms': 0.0004408545933667787, 'ls_mean': 0.041928563486624174, 'ls_p95': 0.11091306411187765}

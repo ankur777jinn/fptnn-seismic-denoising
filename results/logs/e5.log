@@ -1,0 +1,18 @@
+(a) tight frame:
+   haar   L1 periodic  W(200, 100)  |WtW-I|=0.0e+00  |WWt-I|=0.50
+   haar   L1 symmetric W(200, 100)  |WtW-I|=5.0e-01  |WWt-I|=1.00
+   haar   L2 periodic  W(300, 100)  |WtW-I|=0.0e+00  |WWt-I|=0.75
+   haar   L2 symmetric W(300, 100)  |WtW-I|=1.1e+00  |WWt-I|=1.00
+   linear L1 periodic  W(300, 100)  |WtW-I|=2.8e-17  |WWt-I|=0.75
+   linear L1 symmetric W(300, 100)  |WtW-I|=2.8e-17  |WWt-I|=0.88
+   linear L2 periodic  W(500, 100)  |WtW-I|=2.8e-17  |WWt-I|=0.91
+   linear L2 symmetric W(500, 100)  |WtW-I|=2.8e-17  |WWt-I|=0.97
+   cubic  L1 periodic  W(500, 100)  |WtW-I|=2.8e-17  |WWt-I|=0.86
+   cubic  L1 symmetric W(500, 100)  |WtW-I|=2.8e-17  |WWt-I|=0.95
+   cubic  L2 periodic  W(900, 100)  |WtW-I|=2.8e-17  |WWt-I|=0.97
+   cubic  L2 symmetric W(900, 100)  |WtW-I|=2.8e-17  |WWt-I|=0.99
+(b) t-product: [{'order': 3, 'def_vs_fft': 2.6645352591003757e-15, 'framelet_vs_circulant_rel': 0.9726532967426817}, {'order': 4, 'def_vs_fft': 1.4210854715202004e-14, 'framelet_vs_circulant_rel': 0.9986871460885197}, {'order': 5, 'def_vs_fft': 2.1316282072803006e-14, 'framelet_vs_circulant_rel': 1.0001640432792156}]
+(c) band std: max rel err 0.035; corr within slice 0.000; corr along transformed time axis 0.667
+(d) sigma estimation: [{'snr_in': -5, 'mad_band_rel_err_median': 0.11065282691695366, 'mad_band_rel_err_max': 3.0560390479897572, 'mad_global_rel_err': 0.004852019532491925}, {'snr_in': 0, 'mad_band_rel_err_median': 0.10600939349681382, 'mad_band_rel_err_max': 3.057999232169225, 'mad_global_rel_err': 0.0192165295334894}, {'snr_in': 5, 'mad_band_rel_err_median': 0.11593750938574154, 'mad_band_rel_err_max': 3.063355681727046, 'mad_global_rel_err': 0.059298449426733235}]
+(e) per-band SNR at 0 dB input: min -25.1 max 9.3 dB; low-pass band holds 58.0% of signal energy
+saved

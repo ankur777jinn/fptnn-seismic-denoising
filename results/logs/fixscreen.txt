@@ -1,0 +1,67 @@
+=== synth5d +5.0 dB  holdout: {'val_frac': 0.1}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  [val] step   500  sure 0.7559  true-mse 0.7883  *
+  step  1000  loss 0.7802  true-mse 0.8159  (40s)
+  [val] step  1000  sure 0.5658  true-mse 0.6080  *
+  [val] step  1500  sure 0.4281  true-mse 0.4854  *
+  step  2000  loss 0.4506  true-mse 0.5176  (78s)
+  [val] step  2000  sure 0.3792  true-mse 0.4500  *
+  [val] step  2500  sure 0.3230  true-mse 0.3974  *
+  step  3000  loss 0.3212  true-mse 0.4037  (118s)
+  [val] step  3000  sure 0.2877  true-mse 0.3591  *
+  [val] step  3500  sure 0.2710  true-mse 0.3401  *
+  step  4000  loss 0.2605  true-mse 0.3433  (157s)
+  [val] step  4000  sure 0.2530  true-mse 0.3312  *
+  [val] step  4500  sure 0.2451  true-mse 0.3203  *
+  step  5000  loss 0.2297  true-mse 0.3192  (196s)
+  [val] step  5000  sure 0.2335  true-mse 0.3143  *
+  restored best hold-out-SURE checkpoint from step 5000
+    -> 11.54 dB  (215s)
+=== synth5d +5.0 dB  no_bn: {'bn': False}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  step  1000  loss 1.0001  true-mse 1.0253  (33s)
+  step  2000  loss 0.9997  true-mse 1.0239  (66s)
+  step  3000  loss 0.9801  true-mse 1.0033  (98s)
+  step  4000  loss 0.7570  true-mse 0.7709  (131s)
+  step  5000  loss 0.5702  true-mse 0.5880  (164s)
+    -> 8.01 dB  (176s)
+=== synth5d +5.0 dB  div_c4: {'div_probes': 4, 'div_central': True}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  step  1000  loss 0.4999  true-mse 0.5587  (168s)
+  step  2000  loss 0.2290  true-mse 0.3362  (323s)
+  step  3000  loss 0.1256  true-mse 0.2899  (477s)
+  step  4000  loss 0.0878  true-mse 0.2704  (632s)
+  step  5000  loss 0.0663  true-mse 0.2682  (786s)
+    -> 14.16 dB  (799s)
+=== synth5d +5.0 dB  all_fixes: {'val_frac': 0.1, 'div_probes': 4, 'div_central': True, 'bn': False}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  [val] step   500  sure 0.5398  true-mse 0.5621  *
+  step  1000  loss 0.5666  true-mse 0.5951  (140s)
+  [val] step  1000  sure 0.3763  true-mse 0.4468  *
+  [val] step  1500  sure 0.3776  true-mse 0.4728
+  step  2000  loss 0.3547  true-mse 0.4546  (281s)
+  [val] step  2000  sure 0.3015  true-mse 0.4237  *
+  [val] step  2500  sure 0.2790  true-mse 0.4227  *
+  step  3000  loss 0.2718  true-mse 0.4121  (425s)
+  [val] step  3000  sure 0.2522  true-mse 0.3980  *
+  [val] step  3500  sure 0.2460  true-mse 0.3945  *
+  step  4000  loss 0.2344  true-mse 0.3844  (573s)
+  [val] step  4000  sure 0.2343  true-mse 0.3862  *
+Traceback (most recent call last):
+  File "C:\Users\Ankur\fptnn-seismic-denoising\experiments\run_ablation.py", line 85, in <module>
+    main()
+  File "C:\Users\Ankur\fptnn-seismic-denoising\experiments\run_ablation.py", line 76, in main
+    out, info = m.fit_denoise(Y, X=X, sigma_true=sigma)
+  File "C:\Users\Ankur\fptnn-seismic-denoising\fptnn\model.py", line 204, in fit_denoise
+    loss.backward()
+  File "C:\Users\Ankur\AppData\Local\Programs\Python\Python310\lib\site-packages\torch\_tensor.py", line 581, in backward
+    torch.autograd.backward(
+  File "C:\Users\Ankur\AppData\Local\Programs\Python\Python310\lib\site-packages\torch\autograd\__init__.py", line 347, in backward
+    _engine_run_backward(
+  File "C:\Users\Ankur\AppData\Local\Programs\Python\Python310\lib\site-packages\torch\autograd\graph.py", line 825, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+RuntimeError: CUDA error: out of memory
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+

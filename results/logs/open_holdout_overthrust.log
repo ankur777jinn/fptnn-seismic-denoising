@@ -1,0 +1,38 @@
+overthrust: (187, 96, 64)
+semi-synthetic input SNR 0.00 dB
+/home1/arti_r/ankur_experiments/fptnn/fptnn-seismic-denoising/fptnn/baselines/patchunet.py:60: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  tot += float(loss) * len(dd)
+[FPTNN] framelet/linear/L1: 561 slices of 96x64, redundancy 3.0, sigma=mad_band
+  step   500  loss 0.0158  true-mse 0.1058  (249s)
+  [val] step   500  sure 0.0874  true-mse 0.0985  *
+  [eval] step   500  output SNR 13.00 dB  ^
+  step  1000  loss -0.1697  true-mse 0.1415  (501s)
+  [val] step  1000  sure 0.1743  true-mse 0.1938
+  [eval] step  1000  output SNR 10.75 dB
+  step  1500  loss -0.2754  true-mse 0.2960  (752s)
+  [val] step  1500  sure 0.1196  true-mse 0.1250
+  [eval] step  1500  output SNR 12.20 dB
+  step  2000  loss -0.1148  true-mse 0.2289  (1003s)
+  [val] step  2000  sure 0.1461  true-mse 0.1484
+  [eval] step  2000  output SNR 9.35 dB
+  step  2500  loss -0.0523  true-mse 0.2245  (1254s)
+  [val] step  2500  sure 0.1506  true-mse 0.1493
+  [eval] step  2500  output SNR 11.21 dB
+  step  3000  loss -0.0774  true-mse 0.2261  (1505s)
+  [val] step  3000  sure 0.1798  true-mse 0.1784
+  [eval] step  3000  output SNR 10.10 dB
+  step  3500  loss -0.1217  true-mse 0.2688  (1756s)
+  [val] step  3500  sure 0.1271  true-mse 0.1260
+  [eval] step  3500  output SNR 10.93 dB
+  step  4000  loss -0.2375  true-mse 0.3305  (1960s)
+  [val] step  4000  sure 0.1309  true-mse 0.1335
+  [eval] step  4000  output SNR 10.32 dB
+  step  4500  loss -0.4634  true-mse 0.4797  (2151s)
+  [val] step  4500  sure 0.1451  true-mse 0.1459
+  [eval] step  4500  output SNR 9.57 dB
+  step  5000  loss -0.6713  true-mse 0.5980  (2336s)
+  [val] step  5000  sure 0.4819  true-mse 0.4840
+  [eval] step  5000  output SNR 4.64 dB
+  restored best hold-out-SURE checkpoint from step 500
+{'tnn': 15.066262922706976, 'sgk': 13.823860940447029, 'patchunet': 14.077877453288949, 'fptnn': 12.995903359415857}

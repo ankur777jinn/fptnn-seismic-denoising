@@ -1,0 +1,32 @@
+=== hyper4d  input +0.0 dB  tnn
+    -> 20.38 dB  (0.8s)
+=== hyper4d  input +0.0 dB  sgk
+    -> 12.72 dB  (14.6s)
+=== hyper4d  input +0.0 dB  patchunet
+    -> 19.71 dB  (19.3s)
+=== hyper4d  input +0.0 dB  fptnn
+[FPTNN] framelet/linear/L1: 4545 slices of 32x32, redundancy 9.0, sigma=mad_band
+  step     3  loss 0.9938  true-mse 1.1483  (2s)
+  step     6  loss 0.9846  true-mse 1.0337  (3s)
+  step     9  loss 0.9619  true-mse 1.1395  (3s)
+  step    12  loss 0.9326  true-mse 0.9525  (3s)
+  step    15  loss 0.9210  true-mse 0.9799  (4s)
+  step    18  loss 0.9054  true-mse 1.0169  (4s)
+  step    21  loss 0.8927  true-mse 0.9837  (5s)
+  step    24  loss 0.8608  true-mse 0.9148  (5s)
+  step    27  loss 0.8710  true-mse 0.9155  (6s)
+  step    30  loss 0.8654  true-mse 0.9578  (6s)
+    -> 0.50 dB  (7.4s)
+=== hyper4d  input +0.0 dB  fptnn_mse
+[FPTNN] framelet/linear/L1: 4545 slices of 32x32, redundancy 9.0, sigma=mad_band
+  step     3  loss 1.1483  true-mse 1.1483  (0s)
+  step     6  loss 1.0322  true-mse 1.0322  (0s)
+  step     9  loss 1.1347  true-mse 1.1347  (0s)
+  step    12  loss 0.9439  true-mse 0.9439  (1s)
+  step    15  loss 0.9657  true-mse 0.9657  (1s)
+  step    18  loss 0.9967  true-mse 0.9967  (1s)
+  step    21  loss 0.9609  true-mse 0.9609  (1s)
+  step    24  loss 0.8898  true-mse 0.8898  (1s)
+  step    27  loss 0.8882  true-mse 0.8882  (1s)
+  step    30  loss 0.9282  true-mse 0.9282  (1s)
+    -> 0.63 dB  (2.2s)

@@ -1,0 +1,1 @@
+[FPTNN] identity/linear/L1: 505 slices of 32x32, redundancy 1.0, sigma=mad_band

@@ -1,0 +1,26 @@
+=== synth5d  input +0.0 dB  fptnn
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  step 10000  loss 0.5415  true-mse 0.6121  (578s)
+  step 20000  loss 0.2035  true-mse 0.2821  (1158s)
+  step 30000  loss 0.1670  true-mse 0.2419  (1739s)
+  step 40000  loss 0.1411  true-mse 0.2174  (2319s)
+  step 50000  loss 0.1277  true-mse 0.2018  (2899s)
+  step 60000  loss 0.1172  true-mse 0.1973  (3479s)
+  step 70000  loss 0.0967  true-mse 0.2142  (4059s)
+  step 80000  loss 0.0873  true-mse 0.2220  (4639s)
+  step 90000  loss 0.0800  true-mse 0.2276  (5219s)
+  step 100000  loss 0.0731  true-mse 0.2309  (5799s)
+    -> 9.85 dB  (5810.7s)
+=== synth5d  input +0.0 dB  fptnn_mse
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  step 10000  loss 0.0608  true-mse 0.0608  (507s)
+  step 20000  loss 0.0458  true-mse 0.0458  (1013s)
+  step 30000  loss 0.0423  true-mse 0.0423  (1305s)
+  step 40000  loss 0.0399  true-mse 0.0399  (1396s)
+  step 50000  loss 0.0385  true-mse 0.0385  (1487s)
+  step 60000  loss 0.0374  true-mse 0.0374  (1578s)
+  step 70000  loss 0.0365  true-mse 0.0365  (1669s)
+  step 80000  loss 0.0355  true-mse 0.0355  (1763s)
+  step 90000  loss 0.0348  true-mse 0.0348  (1856s)
+  step 100000  loss 0.0343  true-mse 0.0343  (1946s)
+    -> 18.43 dB  (1948.6s)

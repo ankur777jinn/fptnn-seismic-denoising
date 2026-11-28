@@ -1,0 +1,48 @@
+skip hyper4d 0 scr_fresh_eps1e-1 (done)
+skip hyper4d 2.5 scr_fresh_eps1e-1 (done)
+skip hyper4d -5 scr_fresh_eps1e-1 (done)
+skip hyper4d -2.5 scr_fresh_eps1e-1 (done)
+skip hyper4d 5 scr_fresh_eps1e-1 (done)
+skip hyper4d 7.5 scr_fresh_eps1e-1 (done)
+skip hyper4d 10 scr_fresh_eps1e-1 (done)
+skip synth5d -5 scr_fresh_eps1e-1 (done)
+skip synth5d -2.5 scr_fresh_eps1e-1 (done)
+skip synth5d 0 scr_fresh_eps1e-1 (done)
+skip synth5d 2.5 scr_fresh_eps1e-1 (done)
+skip synth5d 5 scr_fresh_eps1e-1 (done)
+skip synth5d 0 scr_fresh_eps3e-1 (done)
+skip synth5d 5 scr_fresh_eps3e-1 (done)
+[00:57:07] finished 0 runs (fail=0)
+../results/logs/sweep_hyper4d_s10_scr_fresh_eps1e-1.log
+../results/logs/sweep_hyper4d_s-2.5_scr_fresh_eps1e-1.log
+../results/logs/sweep_hyper4d_s-5_scr_fresh_eps1e-1.log
+../results/logs/sweep_hyper4d_s5_scr_fresh_eps1e-1.log
+../results/logs/sweep_hyper4d_s7.5_scr_fresh_eps1e-1.log
+=== hyper4d +0.0 dB  scr_fresh_eps1e-1: {'fresh_noise': True, 'eps_rel': 0.1, 'eval_every': 500}
+    -> 21.68 dB  (3891s)  oracle-best 21.80 dB @ 8500
+=== hyper4d +10.0 dB  scr_fresh_eps1e-1: {'fresh_noise': True, 'eps_rel': 0.1, 'eval_every': 500}
+    -> 29.68 dB  (6690s)  oracle-best 29.93 dB @ 5500
+=== hyper4d -2.5 dB  scr_fresh_eps1e-1: {'fresh_noise': True, 'eps_rel': 0.1, 'eval_every': 500}
+    -> 20.22 dB  (6681s)  oracle-best 20.22 dB @ 10000
+=== hyper4d +2.5 dB  scr_fresh_eps1e-1: {'fresh_noise': True, 'eps_rel': 0.1, 'eval_every': 500}
+    -> 24.09 dB  (3884s)  oracle-best 24.09 dB @ 10000
+=== hyper4d -5.0 dB  scr_fresh_eps1e-1: {'fresh_noise': True, 'eps_rel': 0.1, 'eval_every': 500}
+    -> 17.96 dB  (6697s)  oracle-best 17.96 dB @ 10000
+=== hyper4d +5.0 dB  scr_fresh_eps1e-1: {'fresh_noise': True, 'eps_rel': 0.1, 'eval_every': 500}
+    -> 25.88 dB  (6688s)  oracle-best 25.93 dB @ 8500
+=== hyper4d +7.5 dB  scr_fresh_eps1e-1: {'fresh_noise': True, 'eps_rel': 0.1, 'eval_every': 500}
+    -> 28.23 dB  (6690s)  oracle-best 28.23 dB @ 10000
+=== synth5d +0.0 dB  scr_fresh_eps1e-1: {'fresh_noise': True, 'eps_rel': 0.1, 'eval_every': 500}
+    -> 16.02 dB  (1422s)  oracle-best 16.02 dB @ 10000
+=== synth5d +0.0 dB  scr_fresh_eps3e-1: {'fresh_noise': True, 'eps_rel': 0.3, 'eval_every': 500}
+    -> 12.00 dB  (1422s)  oracle-best 12.81 dB @ 7000
+=== synth5d -2.5 dB  scr_fresh_eps1e-1: {'fresh_noise': True, 'eps_rel': 0.1, 'eval_every': 500}
+    -> 14.09 dB  (1423s)  oracle-best 14.28 dB @ 9500
+=== synth5d +2.5 dB  scr_fresh_eps1e-1: {'fresh_noise': True, 'eps_rel': 0.1, 'eval_every': 500}
+    -> 17.19 dB  (1420s)  oracle-best 17.69 dB @ 8000
+=== synth5d -5.0 dB  scr_fresh_eps1e-1: {'fresh_noise': True, 'eps_rel': 0.1, 'eval_every': 500}
+    -> 11.53 dB  (2079s)  oracle-best 11.91 dB @ 9500
+=== synth5d +5.0 dB  scr_fresh_eps1e-1: {'fresh_noise': True, 'eps_rel': 0.1, 'eval_every': 500}
+    -> 19.78 dB  (1420s)  oracle-best 19.78 dB @ 10000
+=== synth5d +5.0 dB  scr_fresh_eps3e-1: {'fresh_noise': True, 'eps_rel': 0.3, 'eval_every': 500}
+    -> 15.78 dB  (1422s)  oracle-best 16.10 dB @ 2000

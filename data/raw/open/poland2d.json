@@ -1,0 +1,21 @@
+{
+ "source": "2D Vibroseis Line 001 (Poland), SEG wiki",
+ "dt_ms": 2.0,
+ "channels": 284,
+ "n_shots_full": 251,
+ "crop_start": [
+  0,
+  0,
+  50
+ ],
+ "crop_shape": [
+  512,
+  96,
+  24
+ ],
+ "shape": [
+  512,
+  96,
+  24
+ ]
+}

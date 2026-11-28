@@ -1,0 +1,16 @@
+=== synth5d +5.0 dB  base: {}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  step  4000  loss 0.5426  true-mse 0.6026  (364s)
+  step  8000  loss 0.2567  true-mse 0.3606  (692s)
+  step 12000  loss 0.1911  true-mse 0.3360  (1054s)
+  step 16000  loss 0.1106  true-mse 0.2825  (1389s)
+  step 20000  loss 0.0772  true-mse 0.2668  (1749s)
+    -> 13.97 dB  (1784s)
+=== synth5d +5.0 dB  sig_oracle: {'sigma_mode': 'oracle'}
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=oracle
+  step  4000  loss 0.5364  true-mse 0.5367  (285s)
+  step  8000  loss 0.2526  true-mse 0.2528  (498s)
+  step 12000  loss 0.1970  true-mse 0.1971  (717s)
+  step 16000  loss 0.1703  true-mse 0.1710  (958s)
+  step 20000  loss 0.1529  true-mse 0.1533  (1198s)
+    -> 15.51 dB  (1212s)

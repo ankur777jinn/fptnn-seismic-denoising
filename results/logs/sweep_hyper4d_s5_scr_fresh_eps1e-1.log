@@ -1,0 +1,28 @@
+=== hyper4d +5.0 dB  scr_fresh_eps1e-1: {'fresh_noise': True, 'eps_rel': 0.1, 'eval_every': 500}
+[FPTNN] framelet/linear/L1: 4545 slices of 32x32, redundancy 9.0, sigma=mad_band
+  [eval] step   500  output SNR 22.43 dB  ^
+  [eval] step  1000  output SNR 23.14 dB  ^
+  [eval] step  1500  output SNR 23.70 dB  ^
+  step  2000  loss 0.0508  true-mse 0.0416  (1421s)
+  [eval] step  2000  output SNR 24.28 dB  ^
+  [eval] step  2500  output SNR 24.39 dB  ^
+  [eval] step  3000  output SNR 21.14 dB
+  [eval] step  3500  output SNR 24.76 dB  ^
+  step  4000  loss 0.0281  true-mse 0.0209  (2878s)
+  [eval] step  4000  output SNR 22.84 dB
+  [eval] step  4500  output SNR 24.70 dB
+  [eval] step  5000  output SNR 24.73 dB
+  [eval] step  5500  output SNR 23.10 dB
+  step  6000  loss 0.0241  true-mse 0.0180  (4356s)
+  [eval] step  6000  output SNR 25.80 dB  ^
+  [eval] step  6500  output SNR 25.58 dB
+  [eval] step  7000  output SNR 25.54 dB
+  [eval] step  7500  output SNR 22.93 dB
+  step  8000  loss 0.0187  true-mse 0.0201  (5992s)
+  [eval] step  8000  output SNR 19.14 dB
+  [eval] step  8500  output SNR 25.74 dB
+  [eval] step  9000  output SNR 26.11 dB  ^
+  [eval] step  9500  output SNR 24.81 dB
+  step 10000  loss 0.0106  true-mse 0.0258  (7628s)
+  [eval] step 10000  output SNR 21.19 dB
+    -> 21.19 dB  (7631s)  oracle-best 26.11 dB @ 9000

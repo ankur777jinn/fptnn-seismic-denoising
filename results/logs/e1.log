@@ -1,0 +1,36 @@
+=== synth5d  input +0.0 dB  tnn
+    -> 10.79 dB  (0.6s)
+=== synth5d  input +0.0 dB  sgk
+    -> 14.24 dB  (19.9s)
+=== synth5d  input +0.0 dB  patchunet
+    -> 14.22 dB  (7.9s)
+=== synth5d  input +0.0 dB  fptnn
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  step     3  loss 1.0120  true-mse 0.9532  (1s)
+  step     6  loss 0.9714  true-mse 1.0464  (1s)
+  step     9  loss 0.9548  true-mse 1.0244  (1s)
+  step    12  loss 0.9043  true-mse 1.0148  (1s)
+  step    15  loss 0.8970  true-mse 1.0186  (1s)
+  step    18  loss 0.9428  true-mse 0.9439  (2s)
+  step    21  loss 0.9079  true-mse 0.9662  (2s)
+  step    24  loss 0.8854  true-mse 1.0079  (2s)
+  step    27  loss 0.9393  true-mse 1.0058  (2s)
+  step    30  loss 0.9037  true-mse 0.8694  (2s)
+    -> 0.36 dB  (6.2s)
+=== synth5d  input +0.0 dB  fptnn_mse
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  step     3  loss 0.9535  true-mse 0.9535  (0s)
+  step     6  loss 1.0459  true-mse 1.0459  (0s)
+  step     9  loss 1.0201  true-mse 1.0201  (0s)
+  step    12  loss 1.0031  true-mse 1.0031  (0s)
+  step    15  loss 1.0002  true-mse 1.0002  (0s)
+  step    18  loss 0.9195  true-mse 0.9195  (0s)
+  step    21  loss 0.9348  true-mse 0.9348  (0s)
+  step    24  loss 0.9743  true-mse 0.9743  (0s)
+  step    27  loss 0.9664  true-mse 0.9664  (0s)
+  step    30  loss 0.8304  true-mse 0.8304  (0s)
+    -> 0.54 dB  (4.4s)
+=== synth5d  input +0.0 dB  ftsvt
+    -> 9.53 dB  (12.9s)
+=== synth5d  input +5.0 dB  ftsvt
+    -> 13.00 dB  (16.2s)

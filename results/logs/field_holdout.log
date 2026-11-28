@@ -1,0 +1,49 @@
+semi-synthetic input SNR -2.77 dB
+[FPTNN] framelet/linear/L1: 900 slices of 100x10, redundancy 3.0, sigma=mad_band
+  [val] step   500  sure 0.3320  true-mse 0.3812  *
+  [eval] step   500  output SNR 3.79 dB  ^
+  step  1000  loss -0.1830  true-mse 0.4896  (1587s)
+  [val] step  1000  sure 0.2298  true-mse 0.2743  *
+  [eval] step  1000  output SNR 4.88 dB  ^
+  [val] step  1500  sure 0.1892  true-mse 0.2179  *
+  [eval] step  1500  output SNR 5.35 dB  ^
+  step  2000  loss 0.0271  true-mse 0.3276  (3174s)
+  [val] step  2000  sure 0.2255  true-mse 0.2594
+  [eval] step  2000  output SNR 4.97 dB
+  [val] step  2500  sure 0.2513  true-mse 0.2693
+  [eval] step  2500  output SNR 4.54 dB
+  step  3000  loss 0.0444  true-mse 0.2927  (4308s)
+  [val] step  3000  sure 0.2165  true-mse 0.2521
+  [eval] step  3000  output SNR 5.16 dB
+  [val] step  3500  sure 0.2336  true-mse 0.2525
+  [eval] step  3500  output SNR 4.44 dB
+  step  4000  loss 0.0005  true-mse 0.3837  (5216s)
+  [val] step  4000  sure 0.3066  true-mse 0.3391
+  [eval] step  4000  output SNR 3.92 dB
+  [val] step  4500  sure 0.2789  true-mse 0.2839
+  [eval] step  4500  output SNR 3.43 dB
+  step  5000  loss 0.0144  true-mse 0.4136  (6125s)
+  [val] step  5000  sure 0.3515  true-mse 0.3873
+  [eval] step  5000  output SNR 3.55 dB
+  [val] step  5500  sure 0.6548  true-mse 0.6362
+  [eval] step  5500  output SNR -0.85 dB
+  step  6000  loss 0.0972  true-mse 0.4733  (7038s)
+  [val] step  6000  sure 0.3468  true-mse 0.3487
+  [eval] step  6000  output SNR 2.42 dB
+  [val] step  6500  sure 0.2108  true-mse 0.2333
+  [eval] step  6500  output SNR 5.06 dB
+  step  7000  loss 0.0480  true-mse 0.3660  (7952s)
+  [val] step  7000  sure 0.7451  true-mse 0.8085
+  [eval] step  7000  output SNR -0.19 dB
+  [val] step  7500  sure 0.2800  true-mse 0.2939
+  [eval] step  7500  output SNR 3.58 dB
+  step  8000  loss 0.0669  true-mse 0.4359  (8750s)
+  [val] step  8000  sure 0.2145  true-mse 0.2351
+  [eval] step  8000  output SNR 5.01 dB
+  [val] step  8500  sure 0.3428  true-mse 0.3776
+  [eval] step  8500  output SNR 3.77 dB
+  step  9000  loss -0.7966  true-mse 0.8588  (9705s)
+  [val] step  9000  sure 1.5995  true-mse 1.6874
+  [eval] step  9000  output SNR -3.67 dB
+  [val] step  9500  sure 2.7832  true-mse 2.8902
+  [eval] step  9500  output SNR -6.34 dB

@@ -1,0 +1,24 @@
+{
+ "source": "SEG C3 NA velocity (SEG/EAGE salt), open.source.geoscience",
+ "model": "conv. Gardner + Ricker f0=0.06/sample",
+ "dt_ms": 20.0,
+ "n_inline": 676,
+ "n_xline": 676,
+ "grid": "inferred from trace order",
+ "grid_score": 0.026,
+ "crop_start": [
+  0,
+  290,
+  306
+ ],
+ "crop_shape": [
+  200,
+  96,
+  64
+ ],
+ "shape": [
+  200,
+  96,
+  64
+ ]
+}

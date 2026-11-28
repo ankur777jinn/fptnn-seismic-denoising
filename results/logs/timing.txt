@@ -1,0 +1,17 @@
+=== synth5d  input +5.0 dB  fptnn
+[FPTNN] framelet/linear/L1: 270000 slices of 10x10, redundancy 27.0, sigma=mad_band
+  step   500  loss 0.9878  true-mse 1.0165  (17s)
+  step  1000  loss 0.8970  true-mse 0.9250  (31s)
+  step  1500  loss 0.8319  true-mse 0.8648  (46s)
+  step  2000  loss 0.7782  true-mse 0.8130  (60s)
+  step  2500  loss 0.6994  true-mse 0.7454  (74s)
+  step  3000  loss 0.6405  true-mse 0.6918  (87s)
+  step  3500  loss 0.6204  true-mse 0.6699  (102s)
+  step  4000  loss 0.5562  true-mse 0.6130  (117s)
+  step  4500  loss 0.5257  true-mse 0.5895  (130s)
+  step  5000  loss 0.5109  true-mse 0.5726  (144s)
+    -> 8.13 dB  (164.4s)
+
+real	2m57.609s
+user	0m0.031s
+sys	0m0.015s
